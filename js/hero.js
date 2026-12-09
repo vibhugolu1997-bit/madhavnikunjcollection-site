@@ -1,5 +1,5 @@
 // Home showroom: switch between featured designs, plus an optional pointer tilt.
-import { spa } from './core.js?v=a16eb0f6';
+import { spa } from './core.js?v=98650115';
 
 export function init({ signal } = {}) {
   const room = document.querySelector('[data-showroom]');

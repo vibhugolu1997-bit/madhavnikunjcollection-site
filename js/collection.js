@@ -1,5 +1,5 @@
 // Collection: search, filters, sort, favourites. The grid is already in the HTML; this only shows/hides/reorders it.
-import { store, spa } from './core.js?v=f98c8555';
+import { store, spa } from './core.js?v=a16eb0f6';
 
 export function init({ signal } = {}) {
   const form = document.querySelector('[data-tools]');

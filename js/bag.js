@@ -1,6 +1,6 @@
 // Enquiry bag page: edit quantities and sizes, remove designs, build the enquiry message.
-import { store, spa, paths } from './core.js?v=f98c8555';
-import { byCode, buildMessage, money, priceFor, wireSend, data, CUSTOM_PREFIX } from './enquiry.js?v=f98c8555';
+import { store, spa, paths } from './core.js?v=a16eb0f6';
+import { byCode, buildMessage, money, priceFor, wireSend, data, CUSTOM_PREFIX } from './enquiry.js?v=a16eb0f6';
 
 export function init({ signal } = {}) {
   const wrap = document.querySelector('[data-bag]');

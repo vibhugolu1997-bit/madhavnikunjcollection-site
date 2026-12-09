@@ -463,3 +463,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .shloka figcaption { display: grid; gap: .5rem; margin-top: .9rem; color: var(--ink); line-height: 1.6; }
 .shloka__ref { font-size: .85rem; letter-spacing: .04em; color: var(--gold-ink); font-weight: 600; }
 .shloka figcaption span:last-child { color: var(--muted); font-style: italic; }
+
+/* Woollen clip on the home page */
+.woolclip { display: grid; gap: 1.25rem; align-items: center; }
+.woolclip__v { width: 100%; max-width: 368px; height: auto; aspect-ratio: 1; border-radius: 14px; background: #eee; justify-self: center; }
+@media (min-width: 760px) { .woolclip { grid-template-columns: 1fr auto; } }

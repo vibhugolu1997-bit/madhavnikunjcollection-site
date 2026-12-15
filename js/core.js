@@ -128,3 +128,6 @@ if (panel && opener) {
   });
 }
 paint();
+
+// Help box (common questions answered from the site data; anything else goes to WhatsApp). Same version tag as this file.
+import(new URL(`./help.js${new URL(import.meta.url).search}`, import.meta.url).href).catch(() => {});

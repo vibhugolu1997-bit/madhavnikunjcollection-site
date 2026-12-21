@@ -1,11 +1,12 @@
 // Product page: thumbnails, quantity stepper, add to enquiry bag. The full-screen viewer is loaded only on request.
-import { store, spa, paths } from './core.js?v=98650115';
-import { sizeFrom, wireSize, byCode, money, data, copyText } from './enquiry.js?v=98650115';
+import { store, spa, paths, track } from './core.js?v=b78f2eaf';
+import { sizeFrom, wireSize, byCode, money, data, copyText } from './enquiry.js?v=b78f2eaf';
 
 export function init({ signal } = {}) {
   const root = document.querySelector('[data-product]');
   if (root) {
     const code = root.dataset.product;
+    track('ViewContent', { content_ids: [code], content_type: 'product' });
     const gallery = root.querySelector('[data-gallery]');
     const photos = JSON.parse(gallery.querySelector('[data-photos]').textContent);
     const main = gallery.querySelector('[data-main]');
@@ -31,7 +32,7 @@ export function init({ signal } = {}) {
 
     const opener = gallery.querySelector('[data-open]');
     opener.addEventListener('click', async () => {
-      const { openLightbox } = await import('./lightbox.js?v=98650115');
+      const { openLightbox } = await import('./lightbox.js?v=b78f2eaf');
       openLightbox({ photos, imgBase, start: current, trigger: opener, onChange: show });
     });
 

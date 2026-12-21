@@ -1,6 +1,6 @@
 // Enquiry bag page: edit quantities and sizes, remove designs, build the enquiry message.
-import { store, spa, paths } from './core.js?v=98650115';
-import { byCode, buildMessage, money, priceFor, wireSend, data, CUSTOM_PREFIX } from './enquiry.js?v=98650115';
+import { store, spa, paths, track } from './core.js?v=b78f2eaf';
+import { byCode, buildMessage, money, priceFor, wireSend, data, CUSTOM_PREFIX } from './enquiry.js?v=b78f2eaf';
 
 export function init({ signal } = {}) {
   const wrap = document.querySelector('[data-bag]');
@@ -248,6 +248,7 @@ export function init({ signal } = {}) {
         return emailjs(m.t, { ...mailParams(order), to_email: order.customer.email });
       };
       const showDone = (order, body, shopMail) => {
+        track('Purchase', { value: order.total, currency: 'INR', content_ids: order.items.map((i) => i.code), content_type: 'product', num_items: order.items.reduce((n, i) => n + i.qty, 0) });
         const mailLine = el('p', { className: 'hint', textContent: '' });
         done.replaceChildren(
           el('p', { className: 'checkout__jsk hi', lang: 'hi', textContent: '॥ जय श्री कृष्ण ॥' }),
@@ -266,6 +267,7 @@ export function init({ signal } = {}) {
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const { bag, bad, sum } = state();
+        track('InitiateCheckout', { value: sum, currency: 'INR', num_items: bag.length });
         if (!bag.length || bad.length || !validate()) return;
         remember();
         out.dataset.kind = '';

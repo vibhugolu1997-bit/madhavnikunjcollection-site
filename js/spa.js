@@ -1,11 +1,11 @@
 // Router for the one-page demo build only (build/demo.mjs). The real site uses separate pre-rendered pages.
 // Each page lives in a <template data-page="name">; the #hash decides which one is shown.
-import './core.js?v=98650115';
-import { init as hero } from './hero.js?v=98650115';
-import { init as collection } from './collection.js?v=98650115';
-import { init as product } from './product.js?v=98650115';
-import { init as bag } from './bag.js?v=98650115';
-import { init as finder } from './finder.js?v=98650115';
+import './core.js?v=b78f2eaf';
+import { init as hero } from './hero.js?v=b78f2eaf';
+import { init as collection } from './collection.js?v=b78f2eaf';
+import { init as product } from './product.js?v=b78f2eaf';
+import { init as bag } from './bag.js?v=b78f2eaf';
+import { init as finder } from './finder.js?v=b78f2eaf';
 
 const main = document.getElementById('main');
 const templates = new Map([...document.querySelectorAll('template[data-page]')].map((t) => [t.dataset.page, t]));

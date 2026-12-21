@@ -25,6 +25,9 @@ function write(key, value) {
   document.dispatchEvent(new CustomEvent('kk:change', { detail: key }));
 }
 
+// Meta Pixel events. Does nothing unless the pixel was loaded by the page (a Pixel ID is configured).
+export const track = (name, params = {}) => { try { window.fbq?.('track', name, params); } catch { /* blocked by the browser */ } };
+
 export const store = {
   bag: () => read(KEYS.bag, []).filter((l) => l && typeof l.code === 'string'),
   setBag: (lines) => write(KEYS.bag, lines),
@@ -34,6 +37,7 @@ export const store = {
     if (line) line.qty = Math.min(99, line.qty + qty);
     else bag.push({ code, qty: Math.min(99, Math.max(1, qty)), size });
     store.setBag(bag);
+    track('AddToCart', { content_ids: [code], content_type: 'product' });
   },
   favs: () => read(KEYS.favs, []).filter((c) => typeof c === 'string'),
   toggleFav(code) {

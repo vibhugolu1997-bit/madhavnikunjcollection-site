@@ -1,6 +1,6 @@
 // "Find My Poshak": three steps — choose designs, add details, review the enquiry.
-import { store, spa, paths } from './core.js?v=c4a7d221';
-import { buildMessage, wireSend, sizeFrom, wireSize } from './enquiry.js?v=c4a7d221';
+import { store, spa, paths } from './core.js?v=c4a7d222';
+import { buildMessage, wireSend, sizeFrom, wireSize } from './enquiry.js?v=c4a7d222';
 
 export function init({ signal } = {}) {
   const form = document.querySelector('[data-finder]');

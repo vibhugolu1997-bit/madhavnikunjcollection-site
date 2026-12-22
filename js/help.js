@@ -65,7 +65,7 @@ if (data.whatsapp && !document.querySelector('.qa')) {
       p('Each piece is from ready stock or made fresh for you. We confirm on WhatsApp before dispatch.'),
     ],
     pagdi: () => [
-      p('Most velvet and pleated designs come with a matching pagdi. MNV007 is poshak only.'),
+      p('Most velvet and pleated designs come with a matching pagdi. MNV004 is poshak only.'),
       p('Woollen designs are photographed with a matching cap. Please ask us what is included.'),
       waLink('Ask what is included', `Namaste, what is included with this design${pageNote()}?`),
     ],

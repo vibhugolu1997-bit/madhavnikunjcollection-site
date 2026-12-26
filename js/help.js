@@ -33,7 +33,8 @@ if (data.whatsapp && !document.querySelector('.qa')) {
   const answers = {
     size: () => [
       p('Measure your Laddu Gopal ji from the base to the top of the head, without the pagdi, and pick the size below.'),
-      table(['Size', 'Murti height (in)', 'Poshak width (in)'], [...SIZES, ['7 and above', 'Larger', 'Made to order']]),
+      table(['Size', 'Idol height (in)', 'Dress diameter (in)'], [...SIZES, ['7 and above', 'Larger', 'Made to order']]),
+      p(here && here.code.startsWith('MNW') ? 'This chart is for velvet, net and pleated poshak. For this woollen design, send us the height and we will confirm the fit.' : 'This chart is for velvet, net and pleated poshak.'),
       p('Between two sizes? Send us a photo with a measuring tape on WhatsApp and we will tell you.'),
       waLink('Ask about size on WhatsApp', `Namaste, please help me choose the size${pageNote()}. My Laddu Gopal ji is ___ inches tall.`),
     ],
